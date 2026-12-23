@@ -1,16 +1,12 @@
 #include "Editor.h"
 
 #include <memory>
-#include "../Input.h"
+
 #include <iostream>
 #include "../MapGenerator.h"
-#include <GLFW/glfw3.h>
 
-#include "../gui/GuiButton.h"
 
-extern Input input;
-
-Editor::Editor(int x, int y, int width, int height) : GuiPanel(x, y, width, height)
+Editor::Editor(int x, int y, int width, int height) 
 {
 
 	m_blockMap = new BlockMap();
@@ -20,21 +16,6 @@ Editor::Editor(int x, int y, int width, int height) : GuiPanel(x, y, width, heig
 	m_currentLayer = 0;
 	m_currentBlock = 1;
 	
-	m_grid = new GuiGrid(this, 300, 30, width - 300, height - 80);
-	m_grid->m_gridSize = 20;
-
-	addChild(new GuiButton(10,20,"layer+",Btns_SET_LAYER_P, this));
-	addChild(new GuiButton(10, 60, "layer-", Btns_SET_LAYER_N, this));
-
-	addChild(new GuiButton(10, 100, "Solid", Btns_SET_SOLID, this));
-	addChild(new GuiButton(10, 140, "CeilFloor", Btns_SET_CEILFLOOR, this));
-	addChild(new GuiButton(10, 180, "Port", Btns_SET_PORT, this));
-
-	addChild(new GuiButton(10, 260, "player", Btns_PLAYER, this));
-	addChild(new GuiButton(10, 300, "zombie", Btns_ZOMBIE, this));
-	addChild(new GuiButton(10, 340, "soldier", Btns_SOLDIER, this));
-	addChild(new GuiButton(10, 380, "headcrab", Btns_HEADCRAB, this));
-
 	
 	
 
@@ -42,11 +23,7 @@ Editor::Editor(int x, int y, int width, int height) : GuiPanel(x, y, width, heig
 
 void Editor::update(IRender2d* ctx)
 {
-	GuiPanel::draw(ctx);
-	ctx->drawString(200, 50, std::to_string(m_currentLayer));
-
-
-	m_grid->draw(ctx);
+	
 	
 	
 }
@@ -116,28 +93,29 @@ void Editor::draw(IRender2d* ctx, int x, int y, int width, int height)
 		for (int j = 0; j < 64; j++)
 		{
 
-			BlockId id = m_blockMap->getBlockId(j, i, m_currentLayer);
+		//	BlockId id = m_blockMap->getBlockId(j, i, m_currentLayer);
 
 			
-
+			/*
 			switch (id.objType)
 			{
 
 			case Solid::ID: ctx->setColor(50, 50, 50);
-				ctx->fillRect(j * m_gridSize, i * m_gridSize, m_gridSize, m_gridSize);
+				//ctx->fillRect(j * m_gridSize, i * m_gridSize, m_gridSize, m_gridSize);
 				break;
 			case CeilFloor::ID: ctx->setColor(200, 200, 200);
-				ctx->fillRect(j * m_gridSize, i * m_gridSize, m_gridSize, m_gridSize);
+				//ctx->fillRect(j * m_gridSize, i * m_gridSize, m_gridSize, m_gridSize);
 				break;
 			case Port::ID: ctx->setColor(50, 50, 200);
-				ctx->fillRect(j * m_gridSize, i * m_gridSize, m_gridSize, m_gridSize);
+				//ctx->fillRect(j * m_gridSize, i * m_gridSize, m_gridSize, m_gridSize);
 				break;
 
 			}
+			*/
 		}
 	}
 
-
+	/*
 	for (Entity e : m_blockMap->m_entityes)
 	{
 		if (m_currentLayer == e.m_layer)
@@ -162,27 +140,6 @@ void Editor::draw(IRender2d* ctx, int x, int y, int width, int height)
 			ctx->fillCircle(m_gridSize * e.m_x + 10, m_gridSize * e.m_y + 10, 10);
 		}
 	}
+	*/
 
-}
-
-
-void Editor::buttonDown(int i)
-{
-
-	m_currentEntity.clear();
-	switch (i)
-	{
-
-	case Btns_SET_LAYER_N: m_currentLayer--; break;
-	case Btns_SET_LAYER_P: m_currentLayer++; break;
-	case Btns_SET_SOLID: m_currentBlock = Solid::ID; break;
-	case Btns_SET_CEILFLOOR: m_currentBlock = CeilFloor::ID; break;
-	case Btns_SET_PORT: m_currentBlock = Port::ID; break;
-	
-	case Btns_PLAYER: m_currentEntity = "info_player_start";  m_currentBlock = 100; break;
-	case Btns_ZOMBIE: m_currentEntity = "monster_zombie"; m_currentBlock = 100; break;
-	case Btns_HEADCRAB: m_currentEntity = "monster_headcrab"; m_currentBlock = 100; break;
-	case Btns_SOLDIER: m_currentEntity = "monster_human_grunt"; m_currentBlock = 100; break;
-
-	}
 }

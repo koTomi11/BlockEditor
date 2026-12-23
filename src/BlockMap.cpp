@@ -1,9 +1,13 @@
 #include "BlockMap.h"
 
-BlockMap::BlockMap()
+BlockMap::BlockMap(int width, int height)
 {
-	m_bitmap = new BlockId[64 * 64];
-	memset(m_bitmap, 0, 64 * 64 * sizeof(BlockId));
+
+	m_width = width;
+	m_height = height;
+
+	m_bitmap = new BlockId[m_width * m_height];
+	memset(m_bitmap, 0, m_width * m_height * sizeof(BlockId));
 }
 
 bool BlockMap::isBlock(int x, int y, int layer)
@@ -13,26 +17,9 @@ bool BlockMap::isBlock(int x, int y, int layer)
 
 BlockId BlockMap::getBlockId(int x, int y, int layer)
 {
-	BlockId id = m_bitmap[y * 64 + x];
+	BlockId id = m_bitmap[y * m_width + x];
 
-	if (layer < 0)
-	{
-		while (layer != 0)
-		{
-			id = getBaseObject(id).m_prev;
-			//if (id.objType = 0) return BlockId{ 0,0 };
-			layer++;
-		}
-	}
-	else if(layer > 0){
-
-		while (layer != 0)
-		{
-			id = getBaseObject(id).m_next;
-			//if (id.objType = 0) return BlockId{ 0,0 };
-			layer--;
-		}
-	}
+	
 
 	return id;
 }
@@ -53,18 +40,6 @@ Block& BlockMap::getBaseObject(BlockId id)
 
 void BlockMap::addToBitmap(int x, int y, int layer, BlockId id)
 {
-	if (layer < 0)
-	{
-		getBaseObject(getBlockId(x, y, layer + 1)).m_prev = id;
-	}
-	else
-	{
-		if (layer == 0)
-		{
-			m_bitmap[y * 64 + x] = id;
-			return;
-		}
-		getBaseObject(getBlockId(x, y, layer - 1)).m_next = id;
-	}
+	m_bitmap[y * m_width + x] = id;
 
 }

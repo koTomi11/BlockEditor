@@ -55,6 +55,29 @@ void Brush::initWall(int x, int y, int z)
 	planes.push_back(Plane(h, -h1, -h2, -h, -h1, -h2, -h, -h1, h2, DEFAULT_TEXTURE, 1, 0, 0, 0, 0, 0, -1, 0, 0, 1, 1));
 }
 
+void Brush::init2(int px, int py, int pz, int sx, int sy, int sz)
+{
+	init(px, py, pz, px + sx, py + sy, pz + sz);
+}
+
+void Brush::init(int x1, int y1, int z1, int x2, int y2, int z2) 
+{
+
+
+	// 1. Felsõ sík (Top: z2)
+	planes.push_back(Plane(x1, y2, z2, x2, y2, z2, x2, y1, z2, DEFAULT_TEXTURE, 1, 0, 0, 0, 0, -1, 0, 0, 0, 1, 1));
+	// 2. Alsó sík (Bottom: z1)
+	planes.push_back(Plane(x1, y1, z1, x2, y1, z1, x2, y2, z1, DEFAULT_TEXTURE, 1, 0, 0, 0, 0, -1, 0, 0, 0, 1, 1));
+	// 3. Bal sík (Left: x1)
+	planes.push_back(Plane(x1, y2, z2, x1, y1, z2, x1, y1, z1, DEFAULT_TEXTURE, 0, 1, 0, 0, 0, 0, -1, 0, 0, 1, 1));
+	// 4. Jobb sík (Right: x2)
+	planes.push_back(Plane(x2, y1, z2, x2, y2, z2, x2, y2, z1, DEFAULT_TEXTURE, 0, 1, 0, 0, 0, 0, -1, 0, 0, 1, 1));
+	// 5. Hátsó sík (Back: y2)
+	planes.push_back(Plane(x2, y2, z2, x1, y2, z2, x1, y2, z1, DEFAULT_TEXTURE, 1, 0, 0, 0, 0, 0, -1, 0, 0, 1, 1));
+	// 6. Elsõ sík (Front: y1)
+	planes.push_back(Plane(x1, y1, z2, x2, y1, z2, x2, y1, z1, DEFAULT_TEXTURE, 1, 0, 0, 0, 0, 0, -1, 0, 0, 1, 1));
+}
+
 
 void Brush::initCube(int size)
 {
@@ -87,6 +110,12 @@ void MapBuilder::addBlock(int x, int y, int z)
 	b.initCube(128);
 	//b.initWall(10, 128, 128);
 	b.move(x, y, z);
+	brushs.push_back(b);
+}
+void MapBuilder::writeBrush(int px, int py, int pz, int sx, int sy, int sz)
+{
+	Brush b;
+	b.init2(px, py,  pz, sx, sy, sz);
 	brushs.push_back(b);
 }
 

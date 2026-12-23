@@ -35,7 +35,6 @@ public:
 struct Block
 {
 	int m_x, m_y;
-	BlockId m_next = { 0,0 }, m_prev = {0,0};
 };
 
 struct Solid : Block
@@ -66,13 +65,12 @@ struct Empty : Block
 	enum {ID = 4};
 };
 
-
-
-
 class BlockMap
 {
 
 public:
+
+	int m_width, m_height;
 
 	BlockId* m_bitmap;
 	std::vector<Solid> m_solids;
@@ -82,7 +80,7 @@ public:
 	
 	std::vector<Entity> m_entityes;
 
-	BlockMap();
+	BlockMap(int width = 64, int height = 64);
 
 	bool isBlock(int x, int y, int layer);
 	BlockId getBlockId(int x, int y, int layer);
@@ -101,7 +99,6 @@ public:
 		s.m_x = x;
 		s.m_y = y;
 		m_solids.push_back(s);
-		
 		
 	}
 

@@ -1,12 +1,11 @@
 #pragma once
 
 #include "../map_builder/MapBuilder.h"
-#include "../IRender2d.h"
-#include "../gui/GuiPanel.h"
+
 #include "../BlockMap.h"
 
-#include "../gui/GuiGrid.h"
-#include "../gui/GuiButton.h"
+#include <IRender.h>
+#include <GuiButton.h>
 
 enum Btns
 {
@@ -27,7 +26,7 @@ enum Btns
 };
 
 
-class Editor : public GuiPanel, public IGridInterface, public IButtonListener
+class Editor 
 {
 
 public:
@@ -41,16 +40,12 @@ public:
 
 	std::string m_currentEntity;
 
-	GuiGrid* m_grid;
-
 	Editor(int x, int y, int width, int height);
 
 	void update(IRender2d* ctx);
 	void save(std::string fileName);
 
-	void onClick(int x, int y) override;
-	void draw(IRender2d* ctx, int x, int y, int width, int height) override;
-
-	void buttonDown(int i) override;
+	void onClick(int x, int y) ;
+	void draw(IRender2d* ctx, int x, int y, int width, int height);
 
 };

@@ -90,6 +90,9 @@ public:
 
 	std::string toString();
 
+	void init(int x1, int y1, int z1, int x2, int y2, int z2);
+	void init2(int px, int py, int pz, int sx, int sy, int sz);
+
 	void initCube(int size);
 	void initWall(int x, int y, int z);
 
@@ -106,10 +109,9 @@ public:
 	std::vector<Brush> brushs;
 	std::vector<MapEntity> entities;
 
+	void writeBrush(int px, int py, int pz, int sx, int sy, int sz);
 	void addEntity(int x, int y, int z, std::string name);
-
 	void addBlock(int x, int y, int z);
-
 	void save(std::string fileName);
 
 };

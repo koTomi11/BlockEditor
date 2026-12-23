@@ -9,59 +9,43 @@ MapBuilder MapGenerator::generate(BlockMap* blocks)
 		m_map.addEntity(e.m_x * SIZE, e.m_y * SIZE, e.m_layer * SIZE * 3, e.m_type);
 	}
 
-	for (int y = 0; y < 64; y++)
-	{
-		for (int x = 0; x < 64; x++)
-		{
-			for (int l = -2; l < 4; l++)
-			{
-
-				BlockId id = blocks->getBlockId(x, y, l);
-				if (id.objType == 0) continue;
-
-				int blockX = x * SIZE;
-				int blockY = y * SIZE;
-
-				switch (id.objType)
-				{
-
-				case Solid::ID:
-					m_map.addBlock(blockX, blockY, 0 + l * SIZE * 3);
-					break;
+	addWalls(blocks);
+	
 
 
-				case CeilFloor::ID:
-					m_map.addBlock(blockX, blockY, SIZE + l * SIZE * 3);
-					m_map.addBlock(blockX, blockY, -SIZE + l * SIZE * 3);
-					break;
-
-				case Port::ID:
-
-					Port p = blocks->m_ports[id.objIndex];
-
-					if (p.m_up)
-					{
-						m_map.addBlock(blockX + SIZE, blockY, SIZE * 2 + l * SIZE * 3);
-						m_map.addBlock(blockX - SIZE, blockY, SIZE * 2 + l * SIZE * 3);
-						m_map.addBlock(blockX, blockY + SIZE, SIZE * 2 + l * SIZE * 3);
-						m_map.addBlock(blockX, blockY - SIZE, SIZE * 2 + l * SIZE * 3);
-						m_map.addBlock(blockX, blockY, -SIZE + l * SIZE * 3);
-					}
-					else
-					{
-						m_map.addBlock(blockX + SIZE, blockY, -SIZE * 2 + l * SIZE * 3);
-						m_map.addBlock(blockX - SIZE, blockY, -SIZE * 2 + l * SIZE * 3);
-						m_map.addBlock(blockX, blockY + SIZE, -SIZE * 2 + l * SIZE * 3);
-						m_map.addBlock(blockX, blockY - SIZE, -SIZE * 2 + l * SIZE * 3);
-						m_map.addBlock(blockX, blockY, SIZE + l * SIZE * 3);
-					}
-
-					break;
-
-				}
-			}
-		}
-
-	}
 		return m_map;
 	}
+
+bool MapGenerator::isWall(int x, int y, BlockMap* blocks)
+{
+	return blocks->isBlock(x,y, 0);
+}
+
+void MapGenerator::addWalls(BlockMap* blocks)
+{
+
+	int halfThick = WALL_THICKNESS / 2;
+	int arm = (BLOCK_SIZE - WALL_THICKNESS) / 2; // Üres hely a mag és a cella széle között
+
+	for (int y = 0; y < blocks->m_height; ++y) {
+		for (int x = 0; x < blocks->m_width; ++x) {
+			if (!isWall(x, y, blocks)) continue;
+
+			bool up = isWall(x, y - 1, blocks);
+			bool down = isWall(x, y + 1, blocks);
+			bool left = isWall(x - 1, y, blocks);
+			bool right = isWall(x + 1, y, blocks);
+
+			if (up && down)
+			{
+				m_map.writeBrush(x * BLOCK_SIZE + arm, y * BLOCK_SIZE, 0, WALL_THICKNESS, BLOCK_SIZE, BLOCK_SIZE);
+			}
+
+			if (left && right)
+			{
+				m_map.writeBrush(x * BLOCK_SIZE, y * BLOCK_SIZE + arm, 0, BLOCK_SIZE, WALL_THICKNESS, BLOCK_SIZE);
+			}
+			
+		}
+	}
+}
